@@ -1,0 +1,6 @@
+{
+  "name": "Axlans Store",
+  "description": "Premium luxury footwear e-commerce website for Axlans Store, based in Fayoum, Egypt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #1A1F0E;
+  --color-brand-section: #2B3418;
+  --color-brand-accent: #3A4A20;
+  --color-brand-text: #E8E4D8;
+  --color-brand-subtext: #A8A490;
+  --color-brand-border: #3D4A25;
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  :root {
+    --bg-primary: #1A1F0E;
+    --bg-secondary: #2B3418;
+    --accent: #3A4A20;
+    --text-ivory: #E8E4D8;
+    --text-muted: #A8A490;
+    --border: #3D4A25;
+    
+    --background: var(--bg-primary);
+    --foreground: var(--text-ivory);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+@layer utilities {
+  .logo-oval {
+    border: 1px solid var(--text-ivory);
+    border-radius: 50% / 50%;
+    padding: 4px 12px;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.9rem;
+  }
+
+  .nav-link-elegant {
+    position: relative;
+    padding: 0.5rem 0;
+    color: var(--text-muted);
+    transition: color 0.3s ease;
+  }
+
+  .nav-link-elegant:hover {
+    color: var(--text-ivory);
+  }
+
+  .nav-link-elegant::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background-color: var(--text-ivory);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .nav-link-elegant:hover::after {
+    width: 100%;
+  }
+  
+  .product-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s ease;
+  }
+  
+  .product-card:hover {
+    border-color: var(--text-ivory);
+  }
+
+  .btn-primary {
+    background: var(--text-ivory);
+    color: var(--bg-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    font-size: 11px;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-brand-bg);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-brand-border);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-subtext);
+}
